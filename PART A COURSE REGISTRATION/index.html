@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Registration System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <svg class="icon-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                </svg>
+                <h1>Course Registration System</h1>
+            </div>
+            <p class="subtitle">Register for your courses below</p>
+        </header>
+
+        <!-- Registration Form -->
+        <section class="form-section">
+            <h2 class="section-title">
+                <svg class="icon-small" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="9" cy="7" r="4"></circle>
+                    <polyline points="16 11 18 13 22 9"></polyline>
+                </svg>
+                Registration Form
+            </h2>
+
+            <div id="successMessage" class="success-message hidden">
+                Course registered successfully!
+            </div>
+
+            <div class="form-container">
+                <div class="form-group">
+                    <label for="studentName">Student Name *</label>
+                    <input 
+                        type="text" 
+                        id="studentName" 
+                        name="studentName" 
+                        placeholder="Enter your full name"
+                    >
+                    <span class="error-message" id="studentNameError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="matricNumber">Matric Number *</label>
+                    <input 
+                        type="text" 
+                        id="matricNumber" 
+                        name="matricNumber" 
+                        placeholder="LCU/CS/2023/001"
+                    >
+                    <span class="error-message" id="matricNumberError"></span>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="courseCode">Course Code *</label>
+                        <input 
+                            type="text" 
+                            id="courseCode" 
+                            name="courseCode" 
+                            placeholder="e.g. CSC301"
+                        >
+                        <span class="error-message" id="courseCodeError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="courseTitle">Course Title *</label>
+                        <input 
+                            type="text" 
+                            id="courseTitle" 
+                            name="courseTitle" 
+                            placeholder="e.g. Data Structures"
+                        >
+                        <span class="error-message" id="courseTitleError"></span>
+                    </div>
+                </div>
+
+                <button onclick="handleSubmit()" class="submit-btn">
+                    Register Course
+                </button>
+            </div>
+        </section>
+
+        <!-- Registered Courses Table -->
+        <section class="table-section">
+            <h2 class="section-title">
+                Registered Courses (<span id="courseCount">0</span>)
+            </h2>
+
+            <div id="emptyState" class="empty-state">
+                <svg class="icon-large" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                </svg>
+                <p>No courses registered yet. Start by registering your first course above.</p>
+            </div>
+
+            <div id="tableContainer" class="table-container hidden">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Student Name</th>
+                            <th>Matric Number</th>
+                            <th>Course Code</th>
+                            <th>Course Title</th>
+                            <th>Date</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="coursesTableBody">
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Student Registration & Data Dashboard</h1>
+        
+        <div class="dashboard">
+            <!-- PART A: Course Registration -->
+            <div class="card">
+                <h2>Course Registration</h2>
+                <div class="success-message" id="successMessage">Course registered successfully!</div>
+                <form id="registrationForm">
+                    <div class="form-group">
+                        <label for="studentName">Student Name *</label>
+                        <input type="text" id="studentName" placeholder="Enter full name">
+                        <div class="error-message" id="nameError">Please enter student name</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="matricNumber">Matric Number *</label>
+                        <input type="text" id="matricNumber" placeholder="LCU/CS/2023/001">
+                        <div class="error-message" id="matricError">Invalid format (e.g., LCU/CS/2023/001)</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="courseCode">Course Code *</label>
+                        <input type="text" id="courseCode" placeholder="e.g., CSC301">
+                        <div class="error-message" id="codeError">Please enter course code</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="courseTitle">Course Title *</label>
+                        <input type="text" id="courseTitle" placeholder="e.g., Data Structures">
+                        <div class="error-message" id="titleError">Please enter course title</div>
+                    </div>
+
+                    <button type="submit">Register Course</button>
+                    <button type="button" class="btn-secondary" id="clearAllBtn">Clear All Courses</button>
+                </form>
+            </div>
+
+            <!-- Registered Courses Table -->
+            <div class="card">
+                <h2>Registered Courses</h2>
+                <div class="table-container" id="coursesTableContainer">
+                    <div class="empty-state">No courses registered yet</div>
+                </div>
+            </div>
+
+            <!-- PART B: API Data Dashboard -->
+            <div class="card full-width">
+                <h2>Country Data Dashboard</h2>
+                <button id="refreshBtn" style="margin-bottom: 20px;">Refresh Data</button>
+                <div id="apiDataContainer">
+                    <div class="loading">
+                        <div class="spinner"></div>
+                        Loading country data...
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
